@@ -4,8 +4,7 @@ vim.pack.add({
 
 require("mason").setup()
 
--- TODO: Review installed tools
-local ensure_installed = {}
+local ensure_installed = require("settings").mason.tools
 
 -- Ensure tools are installed
 vim.defer_fn(function()
