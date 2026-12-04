@@ -36,6 +36,8 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- Schedule treesitter parser installation to avoid slowing down startup
+-- TODO: Review list of installed parsers.
+--       Some built-in syntax highlighting is better than treesitter's highlighting.
 vim.schedule(function()
   require("nvim-treesitter").install({
     "bash",
