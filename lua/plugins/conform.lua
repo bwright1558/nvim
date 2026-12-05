@@ -1,19 +1,10 @@
 vim.schedule(function()
   vim.pack.add({
-    -- Depends on mason.nvim
     "https://github.com/stevearc/conform.nvim",
   }, { confirm = false })
 
   require("conform").setup({
-    format_on_save = function(bufnr)
-      -- Disable autoformat on certain filetypes
-      -- This prevents autoformat for the specified filetypes, but the configured
-      -- formatter can still be used when the document is formatted manually (by user command or keymap).
-      local ignore_filetypes = {}
-      if vim.tbl_contains(ignore_filetypes, vim.bo[bufnr].filetype) then
-        return
-      end
-
+    format_on_save = function()
       -- By setting `lsp_format = "never"`, conform will only format the
       -- file type using the formatter specified in `formatters_by_ft`.
       return { timeout_ms = 30000, lsp_format = "never" }
