@@ -10,26 +10,22 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "CmdlineEnter" }, {
     require("blink.cmp").setup({
       completion = {
         menu = {
-          border = "rounded",
           draw = {
             columns = {
               { "kind_icon" },
               { "label", "label_description", gap = 1 },
               { "kind" },
-              { "source_id" },
+              { "source_name" },
             },
           },
         },
-        documentation = { window = { border = "rounded" } },
       },
       sources = {
         default = { "lsp", "path", "snippets", "buffer" },
       },
       signature = {
         enabled = true,
-        window = { border = "rounded" },
       },
-      -- cmdline = { enabled = false },
     })
   end,
 })

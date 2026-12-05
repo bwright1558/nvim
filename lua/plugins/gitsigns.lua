@@ -13,8 +13,5 @@ vim.schedule(function()
       untracked = { text = "▎" },
     },
     current_line_blame = true,
-    preview_config = {
-      border = "rounded",
-    },
   })
 end)

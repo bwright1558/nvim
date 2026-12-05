@@ -23,6 +23,8 @@ require("snacks").setup({
 
 -- Autocmd to refresh indent guides after opening a window or filetype detection.
 -- This is a workaround because Snacks.indent doesn't enable on its own when opening a new file.
+--
+-- TODO: Is this still an issue?
 local group = vim.api.nvim_create_augroup("user_plugins_snacks_indent_fix", { clear = true })
 vim.api.nvim_create_autocmd({ "BufWinEnter", "FileType" }, {
   group = group,
