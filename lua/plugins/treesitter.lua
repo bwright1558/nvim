@@ -78,8 +78,13 @@ local ts_parsers = {
 
 -- Fix markdown_inline messing with `${var}` rendering in Golang hover documentation
 -- This disables markdown_inline injections
+--
+-- TODO: Is this still an issue?
 vim.treesitter.query.set("markdown_inline", "injections", "")
 
+-- TODO: Consider putting this in `ftplugin/<filetype>.lua`
+--       Or adding `pattern = { '<filetype>' },` to the autocmd.
+--       Or just see how kickstart.nvim does it.
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("user_plugin_treesitter_start", { clear = true }),
   callback = function(ev)
