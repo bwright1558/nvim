@@ -1,5 +1,4 @@
 vim.pack.add({
-  -- Depends on mason.nvim
   "https://github.com/neovim/nvim-lspconfig",
 }, { confirm = false })
 
