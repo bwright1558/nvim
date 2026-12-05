@@ -1,6 +1,5 @@
 vim.schedule(function()
   vim.pack.add({
-    -- Depends on nvim-web-devicons
     "https://github.com/folke/which-key.nvim",
   }, { confirm = false })
 
