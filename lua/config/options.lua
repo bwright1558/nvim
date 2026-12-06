@@ -27,12 +27,8 @@ vim.o.mouse = "a"
 vim.o.virtualedit = "block"
 
 -- Tab / indentation options
--- These options are overridden as needed in `after/ftplugin/`
 vim.o.smartindent = true
-vim.o.expandtab = true
 vim.o.shiftround = true
-vim.o.shiftwidth = 2
-vim.o.tabstop = 2
 
 -- Line wrap options
 -- Line wrap option is overridden as needed in `after/ftplugin/`
