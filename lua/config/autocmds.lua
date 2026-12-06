@@ -2,55 +2,12 @@
 ---
 --- Neovim autocmd orchestration
 ---
---- * Global defaults (see options.lua): expandtab=true, shiftwidth=2, tabstop=2
 --- * This file collects **all** autocmd-based behavior in one place so it's easy
 ---   to scan, extend, or disable. Everything is grouped and labelled.
 
 --- augroup wrapper to keep a consistent "user_config_" prefix
 local function augroup(name)
   return vim.api.nvim_create_augroup("user_config_" .. name, { clear = true })
-end
-
---- Single shared augroup for *filetype* specific settings
-local ft_group = augroup("filetypes")
-
---- Register settings for one or more filetypes.
----
----@param fts string|string[] filetype or list of filetypes
----@param cb fun()            callback executed on FileType
-local function ft(fts, cb)
-  vim.api.nvim_create_autocmd("FileType", {
-    group = ft_group,
-    pattern = fts,
-    callback = cb,
-  })
-end
-
--- FILETYPE-SPECIFIC OVERRIDES
-
-local ft_overrides = {
-  -- spell + soft wrap for writing-heavy files
-  {
-    { "gitcommit", "markdown" },
-    function()
-      vim.opt_local.spell = false
-      vim.opt_local.wrap = true
-    end,
-  },
-
-  -- Makefiles → *hard* tabs, 4-space visual width
-  {
-    "make",
-    function()
-      vim.opt_local.expandtab = false
-      vim.opt_local.shiftwidth = 4
-      vim.opt_local.tabstop = 4
-    end,
-  },
-}
-
-for _, spec in ipairs(ft_overrides) do
-  ft(spec[1], spec[2])
 end
 
 -- CUSTOM FILETYPE DETECTION (manual overrides)
