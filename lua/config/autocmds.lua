@@ -47,27 +47,6 @@ local ft_overrides = {
       vim.opt_local.tabstop = 4
     end,
   },
-
-  -- Go → tabs, 8-space width
-  {
-    "go",
-    function()
-      vim.opt_local.expandtab = false
-      vim.opt_local.shiftwidth = 8
-      vim.opt_local.tabstop = 8
-    end,
-  },
-
-  -- Python, Rust, & Fish → 4-space indent
-  -- TODO: Maybe add toml?
-  {
-    { "python", "rust", "fish", "mermaid", "cs" },
-    function()
-      vim.opt_local.expandtab = true
-      vim.opt_local.shiftwidth = 4
-      vim.opt_local.tabstop = 4
-    end,
-  },
 }
 
 for _, spec in ipairs(ft_overrides) do
