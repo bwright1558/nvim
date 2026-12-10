@@ -10,6 +10,7 @@ vim.schedule(function()
       return { timeout_ms = 30000, lsp_format = "never" }
     end,
     formatters_by_ft = {
+      cs = { "csharpier" },
       lua = { "stylua" },
       fish = { "fish_indent" },
       -- bash = { "shfmt" },

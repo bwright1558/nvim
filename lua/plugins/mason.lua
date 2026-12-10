@@ -29,6 +29,7 @@ local ensure_installed = {
   "zls",
 
   -- Formatters
+  "csharpier",
   "gofumpt",
   "goimports",
   "isort",
