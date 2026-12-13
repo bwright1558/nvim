@@ -68,19 +68,11 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 
 -- GLOBAL AUTOCMDS (apply to *every* buffer)
 
--- FormatOptions - remove automatic comment leader continuation (c r o)
-vim.api.nvim_create_autocmd("FileType", {
-  group = augroup("formatopts"),
-  callback = function()
-    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
-  end,
-})
-
 -- Highlight on yank - visual feedback
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup("yank_highlight"),
   callback = function()
-    vim.hl.on_yank({ timeout = 200 })
+    vim.hl.hl_op({ timeout = 200 })
   end,
 })
 
