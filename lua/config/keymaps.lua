@@ -15,6 +15,11 @@ local function toggle_quickfix()
   end
 end
 
+local function multicursors_clear_all()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end
+
 local function lazy_require(modname)
   local mod
 
@@ -31,6 +36,9 @@ local whichkey = lazy_require("which-key")
 
 -- stylua: ignore start
 local keymap_specs = {
+  -- Multicursor
+  { "dQ", multicursors_clear_all, desc = "Clear all (multi)cursors" },
+
   -- Modified jump motions (center line on screen)
   { "<C-d>", "<C-d>zz", desc = "Scroll half page down" },
   { "<C-u>", "<C-u>zz", desc = "Scroll half page up" },
